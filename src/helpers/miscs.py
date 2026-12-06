@@ -221,7 +221,7 @@ class Miscs:
                 return None             # not enough points to decide
             if len(set(seq)) == 1:
                 return d                # d-th difference is constant
-            seq = [b - a for a, b in zip(seq, seq[1:])]
+            seq = [b - a for a, b in itertools.pairwise(seq)]
             d += 1
         return None                     # not polynomial within max_deg
 
@@ -278,7 +278,7 @@ class Miscs:
         coefs = list(range(-icoef, icoef + 1))
         rs = []
         for ssSubset in itertools.combinations(ss, subset_siz):
-            css = itertools.product(*([coefs] * len(ssSubset)))
+            css = itertools.product(coefs, repeat=len(ssSubset))
             rs_ = [
                 tuple((t, c) for t, c in zip(ssSubset, cs) if c != 0)
                 for cs in css

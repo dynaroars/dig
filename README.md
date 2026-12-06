@@ -3,6 +3,20 @@
 
 ## Try out DIG live here: https://dig.roars.dev/
 
+## Quick Install (CLI, no root required)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/dynaroars/dig/dev/install.sh | sh
+```
+
+With optional LLM support (`-llm`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/dynaroars/dig/dev/install.sh | sh -s -- --llm
+```
+
+Installs `dig-inv` to `~/.local/bin/dig-inv` using an isolated Python 3.15 environment (see [Setting up and Using DIG](#setting-up-and-using-dig) for details and Docker/local options).
+
 
 **DIG** is an _invariant generation_ tool that discovers program properties at _arbitrary_ program locations (e.g., loop invariants, post conditions). DIG focuses on _numerical_ invariants and currently supports the following numerical relations:
 - *nonlinear/linear equalities* among arbitrary variables,  e.g.,  `x+y=5`, `x*y=z`, `x*3y^3 + 2*zw + pq + q^3 = 3`
@@ -39,6 +53,36 @@ DIG's numerical relations (in particular, nonlinear relations) have been used in
 
 
 ## Setting up and Using DIG 
+
+### Quick Install (CLI, no root required)
+
+Installs `dig-inv` to `~/.local/bin/dig-inv` with an isolated Python 3.15 environment (via `uv`; installs `uv` automatically if needed). Named `dig-inv` to avoid colliding with the system DNS `dig` command.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/dynaroars/dig/dev/install.sh | sh
+```
+
+With optional LLM support (`-llm` flag, installs `google-genai`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/dynaroars/dig/dev/install.sh | sh -s -- --llm
+```
+
+Or from a local checkout:
+
+```sh
+./install.sh          # uses this checkout and installs ~/.local/bin/dig-inv
+./install.sh --llm    # also install optional LLM dependencies
+```
+
+Then run from anywhere:
+
+```sh
+dig-inv examples/traces/cohendiv.csv -log 3
+dig-inv benchmark/c/nla/cohendiv.c -maxdeg 2 -types eqt -log 4
+```
+
+> Note: Analyzing `.c` programs requires `gcc` on `PATH`; `.csv` trace mode has no compiler requirement.
 
 ### Setup using Docker (for manual installation, see the [Dockerfile](./Dockerfile) for details)
 <details>
@@ -373,21 +417,19 @@ the LLM** — it can hallucinate and still never produces a false invariant. The
 benefit is that the LLM can suggest forms DIG's algebraic engine does not target
 (e.g., disjunctive, conditional, or nonlinear inequalities).
 
-**Setup.** The LLM mode needs the `anthropic` package and an Anthropic API key:
+**Setup.** The LLM mode needs the `google-genai` package (installed via `./install.sh --llm` or `pip install google-genai`) and a Gemini API key:
 
 ```sh
-$ pip install anthropic         # (already installed in the Docker image)
-
-# Provide your key via the ANTHROPIC_API_KEY environment variable.
+# Provide your key via the GEMINI_API_KEY environment variable.
 # Do NOT hard-code it. A simple, safe option is to keep it in a file:
-$ printf 'sk-ant-...' > ~/.anthropic_key && chmod 600 ~/.anthropic_key
-$ export ANTHROPIC_API_KEY=$(cat ~/.anthropic_key)
+$ printf 'AIza...' > ~/.gemini_api && chmod 600 ~/.gemini_api
+$ export GEMINI_API_KEY=$(cat ~/.gemini_api)
 ```
 
 **Run** with the `-llm` flag:
 
 ```sh
-$ ~/miniconda3/bin/python3 -O dig.py ../benchmark/c/nla/cohendiv.c -llm
+$ dig-inv benchmark/c/nla/cohendiv.c -llm
 ...
 * prog cohendiv locs 2; invs 16 (Eqt: 4, Oct: 12) V 6 T 3 D 2; NL 4 (2) ;
 -> time symbolic_states 0.2s, llm_propose 5.3s, verify 0.2s, simplify 0.1s, total 5.7s

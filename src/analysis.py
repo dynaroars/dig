@@ -9,7 +9,6 @@ from statistics import median_low
 from typing import Any, ClassVar
 
 import helpers.vcommon as CM
-import infer.inv
 import settings
 from helpers.miscs import Miscs
 

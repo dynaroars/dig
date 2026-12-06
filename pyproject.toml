@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "DIG: a tool for generating numerical program invariants from traces and symbolic states"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 
 # Runtime dependencies (previously documented only in the Dockerfile).
 dependencies = [
@@ -32,13 +32,13 @@ Homepage = "https://github.com/dynaroars/dig"
 include = ["src"]
 exclude = ["src/beta", "**/__pycache__"]
 extraPaths = ["src"]
-pythonVersion = "3.14"
+pythonVersion = "3.15"
 typeCheckingMode = "basic"
 
 [tool.ruff]
 src = ["src"]
 extend-exclude = ["src/beta"]
-target-version = "py314"
+target-version = "py315"
 line-length = 100
 
 [tool.ruff.lint]

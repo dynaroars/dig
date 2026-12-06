@@ -566,14 +566,14 @@ class DInvs(dict):
         return dinvs
 
     @classmethod
-    def mk_false_invs(cls, locs) -> 'DInvs':
+    def mk_false_invs(cls, locs) -> DInvs:
         dinvs = cls()
         for loc in locs:
             dinvs.add(loc, FalseInv.mk())
         return dinvs
 
     @classmethod
-    def mk(cls, loc:str, invs:Invs) -> 'DInvs':
+    def mk(cls, loc:str, invs:Invs) -> DInvs:
         new_invs = cls()
         new_invs[loc] = invs
         return new_invs

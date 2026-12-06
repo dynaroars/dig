@@ -260,7 +260,7 @@ class Prog:
 
         # [((0, 30), (0, 30)), ((0, 30), (270, 300)), ...]
         rinps = list(dict.fromkeys((lo, hi) for lo, hi in rinps if lo < hi))
-        rinps_i = itertools.product(*itertools.repeat(rinps, n_inps))
+        rinps_i = itertools.product(rinps, repeat=n_inps)
         return rinps_i
 
 

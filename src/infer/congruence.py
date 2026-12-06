@@ -1,4 +1,4 @@
-from functools import reduce
+import itertools
 from math import gcd
 from typing import NamedTuple
 
@@ -90,9 +90,7 @@ class Infer(infer.infer._Infer):
 
         # degree-2 monomials (x*x, x*y, y*y, ...)
         vars_ = [s for s in syms if not s.is_number]
-        for i, x in enumerate(vars_):
-            for y in vars_[i:]:
-                terms.add(x * y)
+        terms.update(x * y for x, y in itertools.combinations_with_replacement(vars_, 2))
 
         for term in terms:
             term_vals = infer.inv.RelTerm(term).eval_traces(traces)
@@ -114,7 +112,7 @@ class Infer(infer.infer._Infer):
         b = None
         Y = [X[0] - v for v in X]
         try:
-            g = reduce(gcd, Y)
+            g = gcd(*Y)
         except TypeError:
             return None, None
         

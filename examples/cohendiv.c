@@ -20,15 +20,9 @@ int mainQ(int x, int y){
         b=y;
 
         while (1){
-            
-            assert(r >= y);
-            assert(r >= 2*b);
-            assert(a == 1 || a == 2);
-            assert(q + r == x);
-            assert(x * q + r == y );
             vtrace1(x, y, q, r, a, b);  //loop invariants
-            // Invariant
-            break;
+            if(!(r >= 2*b))
+                break;
 
             a = 2*a;
             b = 2*b;
